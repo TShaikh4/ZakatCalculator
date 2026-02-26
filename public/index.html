@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zakat Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shape shape-a"></div>
+    <div class="shape shape-b"></div>
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">Bismillah</p>
+        <h1>Zakat Calculator</h1>
+        <p>
+          Enter your zakatable assets and short-term liabilities. We fetch the latest gold benchmark and estimate whether Zakat is due.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Market Settings</h2>
+        <div class="grid two-cols">
+          <label class="field">
+            <span>Currency</span>
+            <select id="currency">
+              <option value="USD">USD</option>
+              <option value="CAD">CAD</option>
+              <option value="GBP">GBP</option>
+              <option value="EUR">EUR</option>
+              <option value="PKR">PKR</option>
+              <option value="INR">INR</option>
+              <option value="AED">AED</option>
+              <option value="SAR">SAR</option>
+              <option value="MYR">MYR</option>
+              <option value="TRY">TRY</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Nisab Gold (grams)</span>
+            <input id="nisab-grams" type="number" min="1" step="0.01" value="87.48" />
+          </label>
+        </div>
+
+        <div class="actions-row">
+          <button id="refresh-market" type="button">Refresh Gold Price</button>
+          <p id="market-status" class="status">Loading market data...</p>
+        </div>
+
+        <div class="market-grid">
+          <article>
+            <h3>Gold Price / Gram</h3>
+            <p id="gold-per-gram">-</p>
+          </article>
+          <article>
+            <h3>Gold Price / Troy Ounce</h3>
+            <p id="gold-per-ounce">-</p>
+          </article>
+          <article>
+            <h3>Gold Observation Date</h3>
+            <p id="gold-date">-</p>
+          </article>
+          <article>
+            <h3>FX Updated (UTC)</h3>
+            <p id="fx-date">-</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Assets</h2>
+        <div class="grid two-cols">
+          <label class="field">
+            <span>Cash & Bank</span>
+            <input class="asset-input" type="number" min="0" step="0.01" value="0" />
+          </label>
+
+          <label class="field">
+            <span>Gold/Silver Value</span>
+            <input class="asset-input" type="number" min="0" step="0.01" value="0" />
+          </label>
+
+          <label class="field">
+            <span>Investments</span>
+            <input class="asset-input" type="number" min="0" step="0.01" value="0" />
+          </label>
+
+          <label class="field">
+            <span>Business Inventory</span>
+            <input class="asset-input" type="number" min="0" step="0.01" value="0" />
+          </label>
+
+          <label class="field">
+            <span>Receivables (Money Owed to You)</span>
+            <input class="asset-input" type="number" min="0" step="0.01" value="0" />
+          </label>
+
+          <label class="field">
+            <span>Other Zakatable Assets</span>
+            <input class="asset-input" type="number" min="0" step="0.01" value="0" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Liabilities</h2>
+        <div class="grid">
+          <label class="field">
+            <span>Short-Term Liabilities (due within 1 lunar year)</span>
+            <input id="liabilities" type="number" min="0" step="0.01" value="0" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card results">
+        <h2>Result</h2>
+        <p class="verdict" id="verdict">Add your values to calculate.</p>
+
+        <div class="summary-grid">
+          <article>
+            <h3>Total Assets</h3>
+            <p id="total-assets">-</p>
+          </article>
+          <article>
+            <h3>Total Liabilities</h3>
+            <p id="total-liabilities">-</p>
+          </article>
+          <article>
+            <h3>Net Zakatable Amount</h3>
+            <p id="net-amount">-</p>
+          </article>
+          <article>
+            <h3>Nisab Threshold</h3>
+            <p id="nisab-value">-</p>
+          </article>
+          <article>
+            <h3>Zakat Rate</h3>
+            <p>2.5%</p>
+          </article>
+          <article>
+            <h3>Zakat Due</h3>
+            <p id="zakat-due">-</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footnote">
+        <p>
+          This is an estimate tool. Zakat rulings can vary by school and personal circumstances; confirm with a qualified scholar for final religious guidance.
+        </p>
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

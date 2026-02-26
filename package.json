@@ -1,0 +1,12 @@
+{
+  "name": "zakat-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple web app to estimate zakat due using current gold nisab",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
